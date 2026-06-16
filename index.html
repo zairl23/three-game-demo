@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060d" />
+    <title>NEON CITADEL — Tower Defense</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,28 4,28' fill='%2338f0ff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- Top HUD -->
+      <header id="hud-top">
+        <div class="stat" id="stat-lives">
+          <span class="stat-icon">◆</span>
+          <span class="stat-label">CORE</span>
+          <span class="stat-value" id="lives">20</span>
+        </div>
+        <div class="stat" id="stat-credits">
+          <span class="stat-icon">◇</span>
+          <span class="stat-label">CREDITS</span>
+          <span class="stat-value" id="credits">250</span>
+        </div>
+        <div class="stat" id="stat-wave">
+          <span class="stat-icon">△</span>
+          <span class="stat-label">WAVE</span>
+          <span class="stat-value" id="wave">0 / 12</span>
+        </div>
+        <div class="stat" id="stat-score">
+          <span class="stat-icon">★</span>
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+      </header>
+
+      <!-- Build menu -->
+      <aside id="build-menu">
+        <div class="panel-title">DEPLOY</div>
+        <button class="tower-btn" data-tower="pulse">
+          <span class="tower-icon pulse">●</span>
+          <span class="tower-info">
+            <span class="tower-name">Pulse</span>
+            <span class="tower-cost">50¢</span>
+          </span>
+        </button>
+        <button class="tower-btn" data-tower="rail">
+          <span class="tower-icon rail">▬</span>
+          <span class="tower-info">
+            <span class="tower-name">Railgun</span>
+            <span class="tower-cost">120¢</span>
+          </span>
+        </button>
+        <button class="tower-btn" data-tower="tesla">
+          <span class="tower-icon tesla">⚡</span>
+          <span class="tower-info">
+            <span class="tower-name">Tesla</span>
+            <span class="tower-cost">180¢</span>
+          </span>
+        </button>
+        <button class="tower-btn" data-tower="missile">
+          <span class="tower-icon missile">◆</span>
+          <span class="tower-info">
+            <span class="tower-name">Missile</span>
+            <span class="tower-cost">220¢</span>
+          </span>
+        </button>
+        <div class="panel-hint" id="panel-hint">Select a unit, then click a glowing pad.</div>
+      </aside>
+
+      <!-- Selected tower panel -->
+      <aside id="tower-panel" hidden>
+        <div class="panel-title" id="tp-name">TURRET</div>
+        <div class="tp-row"><span>Tier</span><span id="tp-tier">I</span></div>
+        <div class="tp-row"><span>Damage</span><span id="tp-dmg">—</span></div>
+        <div class="tp-row"><span>Range</span><span id="tp-range">—</span></div>
+        <div class="tp-row"><span>Rate</span><span id="tp-rate">—</span></div>
+        <div class="tp-row"><span>Kills</span><span id="tp-kills">0</span></div>
+        <div class="tp-actions">
+          <button id="btn-upgrade">UPGRADE</button>
+          <button id="btn-sell">SELL</button>
+        </div>
+      </aside>
+
+      <!-- Wave control -->
+      <footer id="hud-bottom">
+        <button id="btn-start" class="primary">START WAVE 1</button>
+        <button id="btn-speed" class="ghost">1×</button>
+        <button id="btn-pause" class="ghost">II</button>
+      </footer>
+
+      <!-- Game over / win overlay -->
+      <div id="overlay" hidden>
+        <div class="overlay-card">
+          <h1 id="overlay-title">SYSTEM FAILURE</h1>
+          <p id="overlay-body">The core was breached.</p>
+          <button id="btn-restart">REINITIALIZE</button>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" hidden></div>
+
+      <!-- Mobile fallback note -->
+      <div id="load-failed" hidden>Your device failed to initialize the renderer.</div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
